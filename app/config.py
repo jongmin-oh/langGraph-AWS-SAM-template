@@ -1,10 +1,10 @@
-import os
 from dataclasses import dataclass
 from pathlib import Path
 
 import boto3
 
-SSM_PREFIX = os.environ.get("SSM_PARAM_PREFIX", "/template/")
+SSM_PREFIX = "/template/"
+
 
 def _load_secrets() -> dict[str, str]:
     ssm = boto3.client("ssm")
@@ -17,6 +17,7 @@ def _load_secrets() -> dict[str, str]:
 
 
 secrets = _load_secrets()
+
 
 @dataclass
 class Paths:

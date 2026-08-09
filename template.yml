@@ -1,11 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 
-Parameters:
-  SsmParamPrefix:
-    Type: String
-    Default: /template/
-    Description: SSM Parameter Store path prefix; all params under it are loaded as secrets
 
 Globals:
   Function:
@@ -25,12 +20,11 @@ Resources:
       Environment:
         Variables:
           TZ: Asia/Seoul
-          SSM_PARAM_PREFIX: !Ref SsmParamPrefix
       Policies:
         - Statement:
             - Effect: Allow
               Action: ssm:GetParametersByPath
-              Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SsmParamPrefix}*'
+              Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/*'
             - Effect: Allow
               Action: kms:Decrypt
               Resource: '*'
