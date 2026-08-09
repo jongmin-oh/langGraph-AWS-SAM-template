@@ -4,8 +4,8 @@ Transform: AWS::Serverless-2016-10-31
 Globals:
   Function:
     Runtime: python3.13
-    Timeout: 30
-    MemorySize: 256
+    Timeout: 60
+    MemorySize: 1024
     Architectures:
       - arm64
 
