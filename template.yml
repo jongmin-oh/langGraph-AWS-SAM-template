@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Timeout: 30
+    MemorySize: 256
+    Architectures:
+      - arm64
+
+Resources:
+  LambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: template-function
+      Handler: main.lambda_handler
+      CodeUri: .
+      Environment:
+        Variables:
+          TZ: Asia/Seoul
+
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: ['*']
+          AllowMethods: ['*']
+          AllowHeaders: ['*']
+
+Outputs:
+  FunctionUrl:
+    Description: Invoke URL for template-function
+    Value: !GetAtt LambdaFunctionUrl.FunctionUrl
